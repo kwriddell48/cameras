@@ -1,0 +1,223 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #0f1115;
+  color: #e8eaed;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+body.view-grid #header {
+  display: none;
+}
+
+body.view-single #header {
+  display: flex;
+}
+
+#header {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: rgba(15, 17, 21, 0.92);
+  border-bottom: 1px solid #2a2f3a;
+  backdrop-filter: blur(8px);
+}
+
+#back-btn {
+  flex-shrink: 0;
+  padding: 0.5rem 1rem;
+  border: 1px solid #3d4555;
+  border-radius: 6px;
+  background: #1a1f2a;
+  color: #e8eaed;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+#back-btn:hover {
+  background: #252b38;
+}
+
+#single-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+#grid {
+  display: grid;
+  gap: 4px;
+  height: 100vh;
+  padding: 4px;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+}
+
+body.view-single #grid {
+  padding: 0;
+  gap: 0;
+}
+
+body.view-single {
+  overflow: hidden;
+}
+
+.tile {
+  position: relative;
+  overflow: hidden;
+  background: #1a1f2a;
+  border-radius: 4px;
+  cursor: pointer;
+  min-height: 0;
+}
+
+body.view-single .tile {
+  display: none;
+  border-radius: 0;
+  cursor: default;
+}
+
+body.view-single .tile.active {
+  display: block;
+  position: fixed;
+  top: 3.25rem;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+}
+
+.tile-label {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 10;
+  padding: 0.25rem 0.6rem;
+  background: rgba(0, 0, 0, 0.65);
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.tile video-stream {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  object-fit: contain;
+  background: #000;
+}
+
+body.view-single .tile.active video-stream {
+  min-height: 100%;
+  height: 100%;
+}
+
+body.view-grid .tile:hover {
+  outline: 2px solid #4a7cff;
+  outline-offset: -2px;
+}
+
+/* ── Skeleton loading tiles ───────────────────────────────────────────── */
+.tile.skeleton {
+  cursor: default;
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes skeleton-pulse {
+  0%, 100% { background: #1a1f2a; }
+  50%       { background: #252b38; }
+}
+
+/* ── Per-tile stream status dot ───────────────────────────────────────── */
+.tile-status {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 10;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #555;
+  transition: background 0.3s;
+}
+
+.tile-status[data-state="live"]       { background: #22c55e; }
+.tile-status[data-state="buffering"]  { background: #f59e0b; animation: status-blink 1s ease-in-out infinite; }
+.tile-status[data-state="error"]      { background: #ef4444; }
+.tile-status[data-state="connecting"] { background: #555; animation: status-blink 1.5s ease-in-out infinite; }
+
+.tile-mute {
+  position: absolute;
+  bottom: 0.5rem;
+  right: 0.5rem;
+  z-index: 10;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #e8eaed;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.tile-mute:hover {
+  background: rgba(0, 0, 0, 0.85);
+}
+
+.tile-mute:focus-visible {
+  outline: 2px solid #4a7cff;
+  outline-offset: 2px;
+}
+
+@keyframes status-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
+/* ── Focus ring for keyboard nav ──────────────────────────────────────── */
+.tile:focus-visible {
+  outline: 2px solid #4a7cff;
+  outline-offset: -2px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.error {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.75rem 1.25rem;
+  background: #3d1f1f;
+  border: 1px solid #7a3030;
+  border-radius: 6px;
+  color: #ffb4b4;
+  max-width: 90%;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  #grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, 1fr);
+  }
+}

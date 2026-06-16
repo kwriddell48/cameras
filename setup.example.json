@@ -1,0 +1,28 @@
+{
+  "app": {
+    "url": "auto",
+    "port": 8080
+  },
+  "cameras": [
+    {
+      "id": "camera_1",
+      "name": "Camera 1",
+      "url": "rtsps://192.168.55.1:7441/YOUR_STREAM_TOKEN_1?enableSrtp"
+    },
+    {
+      "id": "camera_2",
+      "name": "Camera 2",
+      "url": "rtsps://192.168.55.1:7441/YOUR_STREAM_TOKEN_2?enableSrtp"
+    },
+    {
+      "id": "camera_3",
+      "name": "Camera 3",
+      "url": "rtsps://192.168.55.1:7441/YOUR_STREAM_TOKEN_3?enableSrtp"
+    },
+    {
+      "id": "camera_4",
+      "name": "Camera 4",
+      "url": "rtsps://192.168.55.1:7441/YOUR_STREAM_TOKEN_4?enableSrtp"
+    }
+  ]
+}
