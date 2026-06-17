@@ -149,14 +149,10 @@ def maybe_update_setup(setup_path: Path, data: dict, resolved_url: str, was_auto
     if os.environ.get("UPDATE_SETUP", "").lower() not in ("1", "true", "yes"):
         debug("Keeping setup.json unchanged (set UPDATE_SETUP=1 to write resolved app.url)")
         return
-    try:
-        data.setdefault("app", {})["url"] = resolved_url
-        with setup_path.open("w", encoding="utf-8") as f:
-            json.dump(data, f, indent=2)
-            f.write("\n")
-        debug(f"Updated {setup_path} app.url -> {resolved_url}")
-    except OSError as exc:
-        debug(f"Could not update {setup_path}: {exc}")
+    # setup.json is mounted :ro in compose — writing back will fail.
+    # To use UPDATE_SETUP, change the compose mount to remove :ro.
+    debug("WARNING: UPDATE_SETUP=1 set but setup.json is mounted read-only in compose — skipping write")
+    print("WARNING: UPDATE_SETUP=1 is set but setup.json mount is :ro — app.url not persisted.")
 
 
 def main() -> int:
@@ -197,7 +193,7 @@ def main() -> int:
         camera_entries.append({
             "id": cam_id,
             "name": cam.get("name", cam_id),
-            "url": rtsp_url,
+            # url intentionally omitted — RTSP credentials must not reach the browser
         })
 
     out = output_dir(config_path)

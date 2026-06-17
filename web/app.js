@@ -177,8 +177,8 @@
     tile.appendChild(status);
     tile.appendChild(muteBtn);
     tile.appendChild(stream);
-    // go2rtc requires: element in DOM first, then set src property (not attribute)
-    connectStream(stream, camera.id, true);
+    // NOTE: connectStream() must be called AFTER the tile is in the DOM.
+    // Do not call it here — caller is responsible (see init()).
 
     tile.addEventListener("click", () => showSingleView(camera.id, camera.name));
     tile.addEventListener("keydown", (e) => {
@@ -337,7 +337,12 @@
       }
 
       updateGridLayout(cameras.length);
-      cameras.forEach((camera) => gridEl.appendChild(createTile(camera)));
+      cameras.forEach((camera) => {
+        const tile = createTile(camera);
+        gridEl.appendChild(tile);  // DOM first — go2rtc requires src set after mount
+        const stream = tile.querySelector("video-stream");
+        connectStream(stream, camera.id, true);
+      });
       debug("init complete,", cameras.length, "tile(s)");
 
       const first = gridEl.querySelector(".tile");
